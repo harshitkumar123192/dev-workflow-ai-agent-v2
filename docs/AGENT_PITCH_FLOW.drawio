@@ -1,0 +1,213 @@
+<mxGraphModel dx="1257" dy="614" grid="0" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="900" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" parent="1" style="rounded=0;fillColor=#F4F6F9;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="900" width="1920" as="geometry" />
+    </mxCell>
+    <mxCell id="titlebar" parent="1" style="rounded=0;fillColor=#1A1A2E;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="68" width="1920" as="geometry" />
+    </mxCell>
+    <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="🤖  LLM-Driven DevFlow AI Agent v2.0" vertex="1">
+      <mxGeometry height="38" width="1000" x="460" y="4" as="geometry" />
+    </mxCell>
+    <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#7FB3D3;" value="Story → Code → Review → Deploy  ·  Automated with Human-in-the-Loop Gates" vertex="1">
+      <mxGeometry height="24" width="1000" x="460" y="42" as="geometry" />
+    </mxCell>
+    <mxCell id="ph1-bg" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1565C0;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="802" width="450" x="20" y="74" as="geometry" />
+    </mxCell>
+    <mxCell id="ph2-bg" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="802" width="450" x="490" y="74" as="geometry" />
+    </mxCell>
+    <mxCell id="ph3-bg" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#283593;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="802" width="450" x="960" y="74" as="geometry" />
+    </mxCell>
+    <mxCell id="ph4-bg" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=2;" value="" vertex="1">
+      <mxGeometry height="802" width="470" x="1430" y="74" as="geometry" />
+    </mxCell>
+    <mxCell id="ph1-hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=left;" value="📋  Phase 1: Understand" vertex="1">
+      <mxGeometry height="46" width="450" x="20" y="74" as="geometry" />
+    </mxCell>
+    <mxCell id="ph2-hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E65100;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=left;" value="🧠  Phase 2: Build" vertex="1">
+      <mxGeometry height="46" width="450" x="490" y="74" as="geometry" />
+    </mxCell>
+    <mxCell id="ph3-hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#283593;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=left;" value="🔀  Phase 3: Review" vertex="1">
+      <mxGeometry height="46" width="450" x="960" y="74" as="geometry" />
+    </mxCell>
+    <mxCell id="ph4-hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6A1B9A;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=left;" value="🚀  Phase 4: Deploy" vertex="1">
+      <mxGeometry height="46" width="470" x="1430" y="74" as="geometry" />
+    </mxCell>
+    <mxCell id="ph1-sys" parent="1" style="shape=mxgraph.logos.jira;fillColor=#0052CC;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="40" width="40" x="215" y="132" as="geometry" />
+    </mxCell>
+    <mxCell id="ph2-sys" parent="1" style="shape=mxgraph.logos.databricks;fillColor=#FF3621;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="40" width="40" x="685" y="132" as="geometry" />
+    </mxCell>
+    <mxCell id="ph3-sys" parent="1" style="shape=mxgraph.azure2.devops;fillColor=#0078D4;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="40" width="40" x="1155" y="132" as="geometry" />
+    </mxCell>
+    <mxCell id="ph4-sys" parent="1" style="shape=mxgraph.azure2.pipeline;fillColor=#6A1B9A;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="40" width="40" x="1650" y="132" as="geometry" />
+    </mxCell>
+    <mxCell id="p1-s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D6EAF8;strokeColor=#1565C0;fontSize=12;" value="👤  Human creates User Story in Jira" vertex="1">
+      <mxGeometry height="56" width="410" x="40" y="192" as="geometry" />
+    </mxCell>
+    <mxCell id="p1-s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D6EAF8;strokeColor=#1565C0;fontSize=12;" value="📋  Agent reads Story &amp; Acceptance Criteria" vertex="1">
+      <mxGeometry height="56" width="410" x="40" y="278" as="geometry" />
+    </mxCell>
+    <mxCell id="p1-s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D6EAF8;strokeColor=#1565C0;fontSize=12;" value="🧠  LLM plans the implementation steps" vertex="1">
+      <mxGeometry height="56" width="410" x="40" y="364" as="geometry" />
+    </mxCell>
+    <mxCell id="p1-e1" edge="1" parent="1" source="p1-s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1565C0;strokeWidth=2;endArrow=block;endFill=1;" target="p1-s2" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p1-e2" edge="1" parent="1" source="p1-s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1565C0;strokeWidth=2;endArrow=block;endFill=1;" target="p1-s3" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p1-auth" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontColor=#5D6D7E;fontStyle=2;" value="Auth: Jira REST API v3 · Basic (email + token)" vertex="1">
+      <mxGeometry height="24" width="410" x="40" y="770" as="geometry" />
+    </mxCell>
+    <mxCell id="p1-actor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#AED6F1;strokeColor=#1565C0;fontSize=12;fontStyle=2;" value="👤 Product Owner" vertex="1">
+      <mxGeometry height="38" width="210" x="140" y="804" as="geometry" />
+    </mxCell>
+    <mxCell id="conn-1-2" edge="1" parent="1" source="p1-s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#E65100;strokeWidth=3;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#E65100;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p2-s1" value="plans →">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAD7A0;strokeColor=#E65100;fontSize=12;" value="⑂  Clone repo &amp; create feature branch" vertex="1">
+      <mxGeometry height="56" width="410" x="510" y="192" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAD7A0;strokeColor=#E65100;fontSize=12;" value="✏️  LLM applies code changes to files" vertex="1">
+      <mxGeometry height="56" width="410" x="510" y="278" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAD7A0;strokeColor=#E65100;fontSize=12;" value="🧪  Run unit tests &amp; validate output" vertex="1">
+      <mxGeometry height="56" width="410" x="510" y="364" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAD7A0;strokeColor=#E65100;fontSize=12;" value="⬆️  Commit &amp; push to feature branch" vertex="1">
+      <mxGeometry height="56" width="410" x="510" y="450" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-e1" edge="1" parent="1" source="p2-s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#E65100;strokeWidth=2;endArrow=block;endFill=1;" target="p2-s2" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-e2" edge="1" parent="1" source="p2-s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#E65100;strokeWidth=2;endArrow=block;endFill=1;" target="p2-s3" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-e3" edge="1" parent="1" source="p2-s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#E65100;strokeWidth=2;endArrow=block;endFill=1;" target="p2-s4" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-auth" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontColor=#5D6D7E;fontStyle=2;" value="Auth: Databricks PAT · OpenAI-compatible API (chat.completions)" vertex="1">
+      <mxGeometry height="24" width="410" x="510" y="770" as="geometry" />
+    </mxCell>
+    <mxCell id="p2-actor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAD7A0;strokeColor=#E65100;fontSize=12;fontStyle=2;" value="🤖 AI Agent (Python)" vertex="1">
+      <mxGeometry height="38" width="210" x="610" y="804" as="geometry" />
+    </mxCell>
+    <mxCell id="conn-2-3" edge="1" parent="1" source="p2-s4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#283593;strokeWidth=3;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#283593;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3-s1" value="creates PR →">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p3-s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;" value="🔀  Create Pull Request in Azure DevOps" vertex="1">
+      <mxGeometry height="56" width="410" x="980" y="192" as="geometry" />
+    </mxCell>
+    <mxCell id="p3-dec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#F57F17;fontColor=#1A1A2E;fontSize=13;fontStyle=1;" value="PR Approved?" vertex="1">
+      <mxGeometry height="90" width="240" x="1065" y="280" as="geometry" />
+    </mxCell>
+    <mxCell id="p3-yes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5CAE9;strokeColor=#283593;fontSize=12;" value="✅  Merge PR into main branch" vertex="1">
+      <mxGeometry height="56" width="410" x="980" y="420" as="geometry" />
+    </mxCell>
+    <mxCell id="p3-no" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAD7A0;strokeColor=#E67E22;fontSize=11;fontStyle=2;" value="💬  Agent reads review comments&#xa;LLM addresses &amp; re-commits (loops to Phase 2)" vertex="1">
+      <mxGeometry height="62" width="410" x="980" y="540" as="geometry" />
+    </mxCell>
+    <mxCell id="p3-e1" edge="1" parent="1" source="p3-s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#283593;strokeWidth=2;endArrow=block;endFill=1;" target="p3-dec" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p3-e-yes" edge="1" parent="1" source="p3-dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#27AE60;strokeWidth=2;endArrow=block;endFill=1;fontColor=#27AE60;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3-yes" value="YES">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1185" y="390" />
+          <mxPoint x="1185" y="420" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="p3-e-no" edge="1" parent="1" source="p3-dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#E74C3C;strokeWidth=2;endArrow=block;endFill=1;fontColor=#E74C3C;fontStyle=1;" target="p3-no" value="NO">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="980" y="325" />
+          <mxPoint x="980" y="571" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="p3-loop" edge="1" parent="1" source="p3-no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#E67E22;strokeWidth=1;endArrow=open;endFill=0;fontColor=#E67E22;fontSize=10;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p2-s2" value="re-apply">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="940" y="571" />
+          <mxPoint x="940" y="306" />
+          <mxPoint x="715" y="306" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="p3-auth" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontColor=#5D6D7E;fontStyle=2;" value="Auth: ADO REST API v7.1 · AzureCliCredential → AAD Bearer" vertex="1">
+      <mxGeometry height="24" width="410" x="980" y="770" as="geometry" />
+    </mxCell>
+    <mxCell id="p3-actor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9FA8DA;strokeColor=#283593;fontSize=12;fontStyle=2;" value="👤 Developer / Tech Lead" vertex="1">
+      <mxGeometry height="38" width="250" x="1060" y="804" as="geometry" />
+    </mxCell>
+    <mxCell id="conn-3-4" edge="1" parent="1" source="p3-yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6A1B9A;strokeWidth=3;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#6A1B9A;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p4-s1" value="auto-triggers →">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;fontSize=12;" value="⚙️  ADO Pipeline auto-triggers on merge" vertex="1">
+      <mxGeometry height="56" width="430" x="1450" y="192" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-dec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#F57F17;fontColor=#1A1A2E;fontSize=13;fontStyle=1;" value="Pipeline OK?" vertex="1">
+      <mxGeometry height="90" width="240" x="1545" y="280" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;fontSize=12;" value="⏳  Agent monitors DEV stage gate" vertex="1">
+      <mxGeometry height="56" width="430" x="1450" y="416" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#6A1B9A;fontSize=12;fontStyle=1;" value="👤  Release Manager approves DEV gate" vertex="1">
+      <mxGeometry height="56" width="430" x="1450" y="502" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;fontSize=12;" value="📎  Agent attaches test report to Jira" vertex="1">
+      <mxGeometry height="56" width="430" x="1450" y="588" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-fail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#E74C3C;fontSize=11;fontColor=#922B21;" value="🚨  Alert: Pipeline Failed" vertex="1">
+      <mxGeometry height="60" width="170" x="1834" y="294" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-done" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#1ABC9C;strokeColor=#17A589;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" value="✅  Story Deployed to DEV  ·  Done!" vertex="1">
+      <mxGeometry height="56" width="310" x="1510" y="676" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-e1" edge="1" parent="1" source="p4-s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6A1B9A;strokeWidth=2;endArrow=block;endFill=1;" target="p4-dec" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-e-yes" edge="1" parent="1" source="p4-dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#27AE60;strokeWidth=2;endArrow=block;endFill=1;fontColor=#27AE60;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p4-s2" value="YES">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1665" y="394" />
+          <mxPoint x="1665" y="416" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="p4-e-no" edge="1" parent="1" source="p4-dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#E74C3C;strokeWidth=2;endArrow=block;endFill=1;fontColor=#E74C3C;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p4-fail" value="NO">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-e2" edge="1" parent="1" source="p4-s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6A1B9A;strokeWidth=2;endArrow=block;endFill=1;" target="p4-s3" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-e3" edge="1" parent="1" source="p4-s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6A1B9A;strokeWidth=2;endArrow=block;endFill=1;fontColor=#6A1B9A;fontSize=10;" target="p4-s4" value="approved">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-e4" edge="1" parent="1" source="p4-s4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1ABC9C;strokeWidth=2;endArrow=block;endFill=1;" target="p4-done" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-auth" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontColor=#5D6D7E;fontStyle=2;" value="Auth: ADO REST API v7.1 · AzureCliCredential → AAD Bearer" vertex="1">
+      <mxGeometry height="24" width="430" x="1450" y="770" as="geometry" />
+    </mxCell>
+    <mxCell id="p4-actor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#6A1B9A;fontSize=12;fontStyle=2;" value="👤 Release Manager" vertex="1">
+      <mxGeometry height="38" width="220" x="1555" y="804" as="geometry" />
+    </mxCell>
+    <mxCell id="valuebar" parent="1" style="rounded=0;fillColor=#1A1A2E;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="24" width="1920" y="876" as="geometry" />
+    </mxCell>
+    <mxCell id="value-text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#AED6F1;" value="✦ End-to-End Automation from Story to DEV   ✦ Human-in-the-Loop Review &amp; Gate Controls   ✦ Faster Cycle Time   ✦ Zero Manual Handoffs   ✦ Full Traceability" vertex="1">
+      <mxGeometry height="24" width="1520" x="200" y="876" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

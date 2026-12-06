@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+.databricks
+
+# local UI settings and run data
+data/
+.vscode/

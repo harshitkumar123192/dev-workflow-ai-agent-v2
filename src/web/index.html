@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="__CSRF_TOKEN__">
+  <title>DevFlow AI Agent v2.0</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>DevFlow AI Agent <span class="version">v2.0</span></h1>
+    <nav>
+      <button class="tab active" data-tab="run">Run</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-run" class="layout">
+      <aside>
+        <div id="setup-card" class="card setup" hidden>
+          <h2>Finish setup</h2>
+          <p class="muted">Complete these in Settings before you can start a run:</p>
+          <ul id="setup-list"></ul>
+          <button id="open-settings" class="secondary" type="button">Open Settings</button>
+        </div>
+
+        <div class="card">
+          <h2>Start a run</h2>
+          <label for="story-key">Jira story key</label>
+          <div class="row">
+            <div class="input-wrap">
+              <input id="story-key" type="text" placeholder="ABC-123" autocomplete="off" spellcheck="false">
+              <button type="button" class="clear-btn" aria-label="Clear story key" hidden>&times;</button>
+            </div>
+            <button id="lookup" class="secondary" type="button">Look up</button>
+          </div>
+          <div id="story-info" class="note" aria-live="polite"></div>
+
+          <details id="boards">
+            <summary>Or pick from a Jira board</summary>
+
+            <div id="board-step">
+              <label for="board-search">1. Board</label>
+              <div class="input-wrap">
+                <input id="board-search" type="text" placeholder="Search boards by name" autocomplete="off">
+                <button type="button" class="clear-btn" aria-label="Clear board search" hidden>&times;</button>
+              </div>
+              <div id="board-list" class="pick-list"></div>
+            </div>
+
+            <div id="board-chosen" class="chosen" hidden>
+              <span><span class="muted">Board:</span> <strong id="board-chosen-name"></strong></span>
+              <button id="board-change" class="link-button" type="button">Change</button>
+            </div>
+
+            <div id="story-step" hidden>
+              <label for="story-search">2. Story</label>
+              <div class="input-wrap">
+                <input id="story-search" type="text" placeholder="Search by title, key (HDSC-5928) or number (5928)" autocomplete="off">
+                <button type="button" class="clear-btn" aria-label="Clear story search" hidden>&times;</button>
+              </div>
+              <div id="board-issues" class="pick-list"></div>
+              <button id="board-more" class="link-button" type="button" hidden>Load more</button>
+            </div>
+
+            <div id="board-note" class="note" aria-live="polite"></div>
+          </details>
+
+          <button id="start" class="primary" type="button" disabled>Start run</button>
+          <div id="start-note" class="note" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <div class="run-list-head">
+            <h2>Recent runs</h2>
+            <button id="clear-runs" class="link-button" type="button" disabled>Clear history</button>
+          </div>
+          <ul id="run-list" class="run-list"></ul>
+          <div id="run-list-empty" class="note">No runs yet.</div>
+        </div>
+      </aside>
+
+      <section id="run-view" class="card" hidden>
+        <div class="run-head">
+          <div>
+            <h2 id="run-title"></h2>
+            <div class="muted" id="run-llm"></div>
+          </div>
+          <div class="run-actions">
+            <span id="run-status" class="badge"></span>
+            <button id="cancel" class="danger" type="button">Cancel run</button>
+          </div>
+        </div>
+        <div id="attention"></div>
+        <div id="links" class="chips"></div>
+        <ol id="steps" class="steps"></ol>
+        <div id="summary"></div>
+      </section>
+      <section id="run-empty" class="card empty">
+        <h2>No run selected</h2>
+        <p class="muted">Enter a Jira story key and start a run. Each step, its result and any link that needs a human will appear here.</p>
+      </section>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <div id="storage-note" class="note"></div>
+      <div id="dotenv-note" class="note"></div>
+      <form id="settings-form" autocomplete="off"></form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
