@@ -340,3 +340,12 @@ implementation, and validation.
 - Prefer sign-in over stored tokens where possible: `az login` for Azure DevOps, Entra ID for Azure OpenAI.
 - Never expose the web UI on a network; it is built for `127.0.0.1` and a single user.
 - For production: replace PATs with Azure Managed Identity or Key Vault references.
+
+## Community and project docs
+
+- [License](./LICENSE) — MIT
+- [Contributing](./CONTRIBUTING.md) — local setup, tests, and pull requests
+- [Roadmap](./ROADMAP.md) — possible future work
+- [Code of Conduct](./CODE_OF_CONDUCT.md) — community expectations
+- [Changelog](./CHANGELOG.md) — project evolution
+- [Security policy](./SECURITY.md) — private vulnerability reporting
