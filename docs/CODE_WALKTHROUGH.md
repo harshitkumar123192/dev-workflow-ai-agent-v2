@@ -191,7 +191,10 @@ health check.
 
 There is no pytest. The LLM generates 2-3 test cases per changed file and judges each
 against the real file contents (`max_tokens` 4000). The agent builds the results into
-a PR comment (markdown) and an HTML report attached to the Jira story.
+a PR comment (markdown) and an HTML report attached to the Jira story. Empty, malformed
+or unavailable assessments (including unreadable changed files) yield an explicit warning
+in both reports, the terminal and UI. File presence is not a test result. The run stops
+before pushing; actual evaluated failures retain their existing retry behavior during review.
 
 ### `commit_and_push()` - why `--force-with-lease`
 
@@ -323,8 +326,8 @@ steps that make the reviewer's vote count again, regardless of what the LLM woul
 
 ```
 address_review_comments
-  -> run_tests                    (a failure here is a warning, not a stop)
-       if tests failed: refresh_story (re-read Jira) -> run_tests again
+  -> run_tests                    (unavailable assessment stops with a warning)
+       if evaluated tests failed: refresh_story (re-read Jira) -> run_tests again
   -> commit_and_push              (resets reviewer votes)
 ```
 
@@ -533,8 +536,8 @@ I have not run steps 4 and beyond against your repo yet.
 ## 13. Known limitations
 
 - The run ends when the DEV stage succeeds; nothing checks that the deployed app actually responds.
-- If the LLM fails while generating tests, `run_tests` falls back to marking each changed
-  file as passed.
+- `run_tests` is an LLM-based code assessment, not execution of the target repository's
+  tests. If an assessment is unavailable, it reports that explicitly and stops with a warning.
 - File paths returned by the LLM are not checked to stay inside the cloned repo.
 - `create_feature_branch` branches from whatever the clone checks out (the repo's default
   branch), while the PR targets `AZURE_DEVOPS_DEFAULT_BRANCH`.
