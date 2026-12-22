@@ -135,7 +135,7 @@ class Workflow:
             elif action == "apply_code_change":
                 self._run_step(action, reason, tools.apply_code_change)
             elif action == "run_tests":
-                self._run_step(action, reason, tools.run_tests)
+                self._run_assessment(action, reason, tools.run_tests)
             elif action == "commit_and_push":
                 self._run_step(action, reason, lambda: tools.commit_and_push(item))
             elif action == "create_pr":
@@ -169,13 +169,26 @@ class Workflow:
                 raise _Stop(f"Unknown action from the LLM: {action!r}")
             completed.append(action)
 
+    def _run_assessment(
+        self, action: str, reason: str, fn: Callable[[], ToolResult],
+        *, retry_failed: bool = False,
+    ) -> ToolResult:
+        result = self._run_step(
+            action, reason, fn,
+            lambda r: "success" if r.ok else "warning" if (r.warning or retry_failed) else "error",
+        )
+        if result.warning and not result.ok:
+            # No evidence is not a failed test that a story refresh can fix.
+            raise _Warn(result.message)
+        return result
+
     def _address_review(self, tools: DevWorkflowTools, item: WorkItem, reason: str) -> WorkItem:
         # After a review round, tests and push always follow so the reviewer's vote gets reset.
         self._run_step("address_review_comments", reason, tools.address_review_comments)
 
-        tests = self._run_step(
+        tests = self._run_assessment(
             "run_tests", "Re-run tests after addressing review comments.",
-            tools.run_tests, lambda r: "success" if r.ok else "warning",
+            tools.run_tests, retry_failed=True,
         )
         if not tests.ok:
             # Reviewer feedback may contradict the story; refresh it in case it was updated.
@@ -190,7 +203,7 @@ class Workflow:
                 "refresh_story", "Tests failed - re-fetch the story in case requirements changed.", refresh
             )
             item = refreshed["item"]
-            self._run_step("run_tests", "Retry tests with the refreshed story.", tools.run_tests)
+            self._run_assessment("run_tests", "Retry tests with the refreshed story.", tools.run_tests)
 
         self._run_step(
             "commit_and_push", "Push the updated changes to the same feature branch.",

@@ -285,7 +285,7 @@ which creates an LLM-generated assessment and does not execute pytest against th
 
 ### Known limitations
 
-- If the LLM fails while generating tests, `run_tests` falls back to marking every changed file as passed.
+- If the LLM cannot produce a valid assessment, `run_tests` reports assessment unavailable instead of marking changed files as passed. The workflow stops with a warning before pushing; file presence is not test evidence.
 - Pipeline trigger checks (YAML `trigger:`, branch filters, paused pipeline, `[skip ci]`) are best-effort hints; the agent never queues a pipeline itself.
 - Temporary clone directories are not cleaned up.
 - Jira descriptions are flattened to top-level paragraphs, so lists and nested content are dropped.

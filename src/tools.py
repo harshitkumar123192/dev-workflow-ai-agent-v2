@@ -341,7 +341,7 @@ class DevWorkflowTools:
     def _llm_generate_test_results(self, item: WorkItem, files: list[dict], reviewer_comment: Optional[str] = None) -> list[dict]:
         """Ask the LLM to generate and evaluate test cases from the story + changed file contents.
         files: list of {rel_path, content}.
-        Returns list of {page, test_case, expected, actual, passed}. Falls back to [] on error."""
+        Returns validated assessment rows, or [] when unavailable or malformed."""
         if not files or not self._llm or not self._llm.available:
             return []
         try:
@@ -374,11 +374,22 @@ class DevWorkflowTools:
                 "   \"passed\": true}\n"
                 "]"
             )
-            raw = self._llm.complete(prompt, max_tokens=4000)
+            raw = self._llm.complete(prompt, max_tokens=4000).strip()
             if raw.startswith("```"):
                 raw = re.sub(r"^```[a-zA-Z]*\n?", "", raw)
                 raw = re.sub(r"\n?```$", "", raw).strip()
-            return json.loads(raw)
+            tests = json.loads(raw)
+            if not isinstance(tests, list) or not tests:
+                return []
+            text_fields = ("page", "test_case", "expected", "actual")
+            if any(
+                not isinstance(t, dict)
+                or any(not isinstance(t.get(key), str) for key in text_fields)
+                or type(t.get("passed")) is not bool
+                for t in tests
+            ):
+                return []
+            return tests
         except Exception:
             return []
 
@@ -397,26 +408,21 @@ class DevWorkflowTools:
         for rel_path in self._changed_files:
             fpath = os.path.join(self._clone_dir, rel_path)
             try:
-                content = open(fpath, "r", encoding="utf-8", errors="ignore").read()
+                content = Path(fpath).read_text(encoding="utf-8")
                 files_content.append({"rel_path": rel_path, "content": content})
             except Exception:
                 continue
 
-        # LLM decides what to test and whether each test passed, based on story + file contents
-        tests = self._llm_generate_test_results(item, files_content, reviewer_comment=reviewer_comment) if item else []
-
-        # Fallback: if LLM failed, report each changed file as a plain "file was modified" check
-        if not tests:
-            tests = [
-                {
-                    "page": f["rel_path"],
-                    "test_case": "File was modified",
-                    "expected": "File exists and was changed",
-                    "actual": "File present in changeset",
-                    "passed": True,
-                }
-                for f in files_content
-            ]
+        # An assessment over only the readable subset could hide an unassessed change.
+        tests = (
+            self._llm_generate_test_results(item, files_content, reviewer_comment=reviewer_comment)
+            if item and files_content and len(files_content) == len(self._changed_files) else []
+        )
+        unavailable = not tests
+        file_summary = (
+            f"Changed files read: {len(files_content)}/{len(self._changed_files)}. "
+            "File presence is not a test result."
+        )
 
         passed = sum(1 for t in tests if t["passed"])
         failed = len(tests) - passed
@@ -429,7 +435,10 @@ class DevWorkflowTools:
             f"| {i} | {t['page']} | {t['test_case']} | {t['expected']} | {t['actual']} | {pass_label if t['passed'] else fail_label} |"
             for i, t in enumerate(tests, 1)
         )
-        overall = f"\u2705 All {len(tests)} tests passed" if failed == 0 else f"\u274c {failed}/{len(tests)} tests FAILED"
+        if unavailable:
+            overall = "Assessment unavailable — no usable LLM test results. " + file_summary
+        else:
+            overall = f"\u2705 All {len(tests)} tests passed" if failed == 0 else f"\u274c {failed}/{len(tests)} tests FAILED"
         self._test_summary_md = (
             f"## Automated Test Results \u2014 {item_key}\n\n"
             f"> {overall}  \n"
@@ -446,8 +455,12 @@ class DevWorkflowTools:
             f"<td class='{'pass' if t['passed'] else 'fail'}'>{'PASS' if t['passed'] else 'FAIL'}</td></tr>"
             for i, t in enumerate(tests, 1)
         )
-        summary_bg  = "#d4edda" if failed == 0 else "#f8d7da"
-        summary_txt = f"All {len(tests)} tests passed" if failed == 0 else f"{failed}/{len(tests)} tests FAILED"
+        if unavailable:
+            summary_bg, summary_txt, summary_icon = "#fff3cd", overall, "&#x26A0;"
+        elif failed:
+            summary_bg, summary_txt, summary_icon = "#f8d7da", f"{failed}/{len(tests)} tests FAILED", "&#x274C;"
+        else:
+            summary_bg, summary_txt, summary_icon = "#d4edda", f"All {len(tests)} tests passed", "&#x2705;"
         html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Test Report — {item_key}</title>
 <style>
@@ -468,7 +481,7 @@ class DevWorkflowTools:
 <h1>Test Report — {item_key}</h1>
 <h2>{item_title}</h2>
 <div class="meta">Generated: {timestamp} &nbsp;&bull;&nbsp; Agent: DevFlow AI Agent v2.0 &nbsp;&bull;&nbsp; Branch: <span class="tag">feature/{item_key}</span></div>
-<div class="badge">{'&#x2705;' if failed==0 else '&#x274C;'}&nbsp; {summary_txt}</div>
+<div class="badge">{summary_icon}&nbsp; {summary_txt}</div>
 <table>
   <thead><tr><th>#</th><th>Page / Component</th><th>Test Case</th><th>Expected</th><th>Actual</th><th>Status</th></tr></thead>
   <tbody>{html_rows}</tbody>
@@ -503,8 +516,10 @@ class DevWorkflowTools:
             except Exception as exc:
                 attach_msg = f" (Jira attach error: {exc})"
 
-        status_line = f"{passed}/{len(tests)} tests passed."
-        self.timeline.append(f"Tests run: {status_line}{attach_msg}")
+        status_line = overall if unavailable else f"{passed}/{len(tests)} tests passed."
+        self.timeline.append(f"LLM assessment: {status_line}{attach_msg}")
+        if unavailable:
+            return ToolResult(False, f"{status_line}{attach_msg}", warning=True)
         if failed > 0:
             return ToolResult(False, f"{status_line}{attach_msg}")
         return ToolResult(True, f"{status_line}{attach_msg}")
